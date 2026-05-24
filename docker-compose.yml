@@ -1,0 +1,16 @@
+services:
+  app:
+    image: nginx:latest
+    container_name: app
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
